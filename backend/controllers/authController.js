@@ -10,7 +10,7 @@ exports.register = async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       // Mock register response when DB is unavailable
       const mockUser = {
-        _id: "mock-user-1",
+        _id: "000000000000000000000001",
         name: name || "Mock User",
         email: email || "mock@example.com",
         role: role || "user"
@@ -39,7 +39,7 @@ exports.login = async (req, res) => {
     const { email, password } = req.body;
     if (mongoose.connection.readyState !== 1) {
       // Mock login when DB is unavailable — accept any credentials
-      const mockUser = { _id: "mock-user-1", email: email || "mock@example.com", role: "user" };
+      const mockUser = { _id: "000000000000000000000001", email: email || "mock@example.com", role: "user" };
       const mockToken = "mock-token";
       return res.json({ token: mockToken, user: mockUser });
     }
@@ -48,7 +48,7 @@ exports.login = async (req, res) => {
 
     if (!user) {
     // Mock vendor login for development when DB is empty
-    const mockUser = { _id: "mock-vendor-1", email: email || "vendor@example.com", role: "vendor" };
+    const mockUser = { _id: "000000000000000000000002", email: email || "vendor@example.com", role: "vendor" };
     const mockToken = "mock-token";
     return res.json({ token: mockToken, user: mockUser });
   }
@@ -59,7 +59,7 @@ exports.login = async (req, res) => {
       return res.status(400).json({ message: "Invalid Password" });
     }
 
-    const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
+    const token = jwt.sign({ id: user._id, email: user.email, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
     res.json({ token, user });
   } catch (error) {

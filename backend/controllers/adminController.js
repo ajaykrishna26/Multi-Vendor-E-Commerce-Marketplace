@@ -10,9 +10,9 @@ exports.dashboard = async (req, res) => {
       return res.json({
         stats: { users: 3, products: 2, stores: 1, orders: 1, revenue: 29.99 },
         users: [
-          { _id: "mock-admin", name: "Admin", email: "admin@example.com", role: "admin" },
-          { _id: "mock-vendor", name: "Vendor", email: "vendor@example.com", role: "vendor" },
-          { _id: "mock-customer", name: "Customer", email: "customer@example.com", role: "customer" }
+          { _id: "000000000000000000000003", name: "Admin", email: "admin@example.com", role: "admin" },
+          { _id: "000000000000000000000002", name: "Vendor", email: "vendor@example.com", role: "vendor" },
+          { _id: "000000000000000000000001", name: "Customer", email: "customer@example.com", role: "customer" }
         ]
       });
     }

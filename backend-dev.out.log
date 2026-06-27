@@ -1,0 +1,140 @@
+
+> backend@1.0.0 dev
+> nodemon server.js
+
+[33m[nodemon] 3.1.14[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): *.*[39m
+[33m[nodemon] watching extensions: js,mjs,cjs,json[39m
+[32m[nodemon] starting `node server.js`[39m
+◇ injected env (3) from .env // tip: ⌘ suppress logs { quiet: true }
+Downloading MongoDB "8.2.6": 0% (0mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 0.5% (3.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 1.1% (7.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 1.7% (12mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 2.5% (17.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 3.2% (22.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 4.1% (28.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 5% (34.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 5.4% (37.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 6.2% (42.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 7% (48.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 8.1% (56mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 9% (61.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 9.8% (67.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 10.5% (72.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 11.3% (77.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 12.2% (83.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 13% (89.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 13.6% (93.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 14.5% (99.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 15.4% (105.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 16.3% (112.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 16.9% (116.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 17.7% (122.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 18.7% (128.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 19.5% (134.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 20.3% (139.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 21.5% (148.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 22.7% (156.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 23.8% (163.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 24.4% (168mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 24.5% (169mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 24.7% (170.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 25.7% (176.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 26.5% (182.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 27.6% (190.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 28.1% (193.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 28.2% (193.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 29.1% (200.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 30.3% (208.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 31.4% (216.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 32.2% (222mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 33.2% (228.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 34.6% (238.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 35.9% (247.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 36.9% (253.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 38.3% (263.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 39.5% (271.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 40.8% (281mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 41.9% (288.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 42.7% (294.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 43.7% (300.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 44.9% (308.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 45.6% (313.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 46.1% (317.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 46.9% (323mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 48.1% (331.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 49.1% (338.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 49.9% (343.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 50.9% (350.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 51.8% (356.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 52.4% (361mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 53.4% (367.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 53.9% (370.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 54.2% (373mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 54.7% (377mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 55.4% (381.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 55.9% (385.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 56.2% (387.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 56.6% (390.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 57.5% (395.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 58.1% (400.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 58.5% (402.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 58.7% (403.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 59.6% (410.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 59.9% (412.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 60.6% (417.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 61.8% (425.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 63.2% (434.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 64.6% (444.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 65.2% (448.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 66% (454.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 67% (461.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 68% (468.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 68.8% (474mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 70.2% (483.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 71.4% (491.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 72.4% (498.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 73.3% (504.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 74.2% (510.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 75.2% (517.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 76.5% (526.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 77.5% (533.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 78.5% (540.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 79.5% (547.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 80.1% (551.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 80.9% (556.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 81% (558mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 81.4% (560.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 81.6% (561.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 82.1% (565.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 82.7% (569.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 83.8% (577mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 84.7% (583.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 85.4% (587.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 86.5% (595.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 87.4% (601.9mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 88.3% (608.3mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 89.6% (617.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 90.5% (623.1mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 91.4% (629.2mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 92.3% (635.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 92.9% (640mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 93.9% (646.7mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 94.6% (651.4mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 96.1% (661.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 97.4% (670.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 98.1% (675.5mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 99% (681.8mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 99.9% (688mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 100% (688.6mb / 688.6mb)[0G
+Downloading MongoDB "8.2.6": 100% (0mb / 0mb)[0G
+Started in-memory MongoDB
+MongoDB Connected (in-memory)
+◇ injected env (0) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+Using existing Mongo connection for seeding
+Cleared existing data
+Seeding complete
+In-memory DB seeded
+Server Running on 5000

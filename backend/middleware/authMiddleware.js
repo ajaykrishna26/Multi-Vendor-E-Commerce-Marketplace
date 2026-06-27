@@ -5,7 +5,7 @@ module.exports = (req, res, next) => {
 
   // If no auth header, use mock dev user
   if (!authHeader) {
-    req.user = { id: "mock-vendor-1", role: "vendor" };
+    req.user = { id: "000000000000000000000002", role: "vendor" };
     return next();
   }
 
@@ -14,7 +14,7 @@ module.exports = (req, res, next) => {
 
   // Development mock token shortcut
   if (token === "mock-token") {
-    req.user = { id: "mock-vendor-1", role: "vendor" };
+    req.user = { id: "000000000000000000000002", email: "vendor@example.com", role: "vendor" };
     return next();
   }
 

@@ -44,10 +44,15 @@ export default function VendorDashboard() {
       setLoading(true);
       setError("");
       
-      // 1. Fetch stores to check if user has one
-      const storesRes = await api.get("/stores");
-      const vendorStore = storesRes.data?.find(s => s.owner?._id === user._id || s.owner === user._id);
-      
+      // 1. Fetch the authenticated vendor's own store
+      let vendorStore = null;
+      try {
+        const storeRes = await api.get("/stores/my");
+        vendorStore = storeRes.data;
+      } catch (storeErr) {
+        if (storeErr.response?.status !== 404) throw storeErr;
+      }
+
       if (vendorStore) {
         setStore(vendorStore);
         if (vendorStore.payoutDetails) {
@@ -63,6 +68,10 @@ export default function VendorDashboard() {
         // 3. Fetch sales orders
         const ordersRes = await api.get("/orders");
         setOrders(ordersRes.data || []);
+      } else {
+        setStore(null);
+        setProducts([]);
+        setOrders([]);
       }
 
       // Fetch categories from backend
@@ -93,10 +102,10 @@ export default function VendorDashboard() {
     setLoading(true);
     setError("");
     try {
-      const res = await api.post("/stores", { name: storeName, owner: user._id });
+      const res = await api.post("/stores", { name: storeName });
       setStore(res.data);
       setSuccess("Store registered successfully!");
-      fetchVendorData();
+      await fetchVendorData();
     } catch (err) {
       console.error(err);
       setError("Failed to register store.");
@@ -144,10 +153,10 @@ export default function VendorDashboard() {
       setProdImage(null);
       
       setActiveTab("products");
-      fetchVendorData();
+      await fetchVendorData();
     } catch (err) {
       console.error(err);
-      setError("Failed to create product.");
+      setError(err.response?.data?.error || err.response?.data?.message || "Failed to create product.");
     } finally {
       setLoading(false);
     }
@@ -172,7 +181,7 @@ export default function VendorDashboard() {
       setSuccess("Product updated successfully!");
       setEditProduct(null);
       setProdImage(null);
-      fetchVendorData();
+      await fetchVendorData();
     } catch (err) {
       console.error(err);
       setError("Failed to update product.");
@@ -190,11 +199,11 @@ export default function VendorDashboard() {
     try {
       await api.delete(`/products/${productId}`);
       setSuccess("Product deleted successfully!");
-      // Refresh product list and other vendor data
-      fetchVendorData();
+      setProducts(prev => prev.filter(p => p._id !== productId));
+      await fetchVendorData();
     } catch (err) {
       console.error(err);
-      setError("Failed to delete product.");
+      setError(err.response?.data?.message || "Failed to delete product.");
     } finally {
       setLoading(false);
     }
@@ -381,54 +390,124 @@ export default function VendorDashboard() {
           <React.Fragment>
           {/* --- TAB 1: MY PRODUCTS LIST --- */}
             {activeTab === "products" && (
-              <div className="glass-panel" style={{ padding: "30px" }}>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: "700", marginBottom: "20px" }}>Manage Listings</h3>
+              <div className="glass-panel" style={{ padding: "16px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "14px" }}>
+                  <div>
+                    <h3 style={{ fontSize: "1.05rem", fontWeight: "700", margin: 0 }}>Manage Listings</h3>
+                    <p style={{ color: "var(--text-secondary)", fontSize: "0.76rem", marginTop: "3px" }}>
+                      {products.length} product{products.length !== 1 ? "s" : ""} listed
+                    </p>
+                  </div>
+                  <button
+                    className="btn-primary"
+                    style={{ width: "auto", padding: "8px 14px", fontSize: "0.78rem" }}
+                    onClick={() => { setActiveTab("add"); setEditProduct(null); }}
+                  >
+                    + Add Product
+                  </button>
+                </div>
                 {products.length === 0 ? (
-                  <div style={{ textAlign: "center", padding: "40px", color: "var(--text-secondary)" }}>
-                    You haven't listed any products yet. Click "+ Add Product" to get started!
+                  <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--text-secondary)" }}>
+                    <div style={{ fontSize: "3.5rem", marginBottom: "16px" }}>📦</div>
+                    <h4 style={{ fontSize: "1.1rem", marginBottom: "8px", color: "var(--text-primary)" }}>No listings yet</h4>
+                    <p style={{ marginBottom: "24px" }}>Start selling by adding your first product to the marketplace.</p>
+                    <button
+                      className="btn-primary"
+                      style={{ width: "auto", padding: "12px 28px" }}
+                      onClick={() => { setActiveTab("add"); setEditProduct(null); }}
+                    >
+                      + List First Product
+                    </button>
                   </div>
                 ) : (
-                  <div className="table-wrapper">
-                    <table className="premium-table">
-                      <thead>
-                        <tr>
-                          <th>Image</th>
-                          <th>Product Name</th>
-                          <th>Price</th>
-                          <th>Stock</th>
-                          <th>Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {products
-                          .map((p) => {
-                            const mainImage = p.images && p.images.length > 0 ? p.images[0].url : "";
-                            const placeholderImg = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80";
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", gap: "10px" }}>
+                    {products.map((p) => {
+                      const mainImage = p.images && p.images.length > 0 ? p.images[0].url : "";
+                      const placeholderImg = "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80";
+                      const categoryName = p.category?.name || (typeof p.category === "string" ? "" : "General");
 
-                            return (
-                              <tr key={p._id}>
-                                <td>
-                                  <img
-                                    src={mainImage || placeholderImg}
-                                    alt={p.name}
-                                    style={{ width: "50px", height: "50px", borderRadius: "6px", objectFit: "cover" }}
-                                  />
-                                </td>
-                                <td style={{ fontWeight: "600" }}>{p.name}</td>
-                                <td>${p.price?.toFixed(2)}</td>
-                                <td>
-                                  <span className={`product-stock ${p.stock > 0 ? "stock-in" : "stock-out"}`}>
-                                    {p.stock > 0 ? `${p.stock} units` : "Out of stock"}
-                                  </span>
-                                </td>
-                                <td>
-                                            {/* Action buttons removed */}
-                                </td>
-                              </tr>
-                            );
-                          })}
-                      </tbody>
-                    </table>
+                      return (
+                        <div
+                          key={p._id}
+                          style={{
+                            background: "rgba(255,255,255,0.04)",
+                            border: "1px solid rgba(255,255,255,0.08)",
+                            borderRadius: "7px",
+                            overflow: "hidden",
+                            transition: "transform 0.2s, box-shadow 0.2s",
+                            display: "flex",
+                            flexDirection: "column"
+                          }}
+                          onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 30px rgba(0,0,0,0.3)"; }}
+                          onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+                        >
+                          {/* Product Image */}
+                          <div style={{ position: "relative", height: "88px", overflow: "hidden" }}>
+                            <img
+                              src={mainImage || placeholderImg}
+                              alt={p.name}
+                              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                            />
+                            <span
+                              className={`product-stock ${p.stock > 0 ? "stock-in" : "stock-out"}`}
+                              style={{ position: "absolute", top: "6px", right: "6px", fontSize: "0.6rem" }}
+                            >
+                              {p.stock > 0 ? `${p.stock} in stock` : "Out of stock"}
+                            </span>
+                            {categoryName && (
+                              <span style={{
+                                position: "absolute", top: "6px", left: "6px",
+                                background: "rgba(99,102,241,0.85)", color: "#fff",
+                                padding: "2px 6px", borderRadius: "20px", fontSize: "0.58rem", fontWeight: "600"
+                              }}>
+                                {categoryName}
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Product Info */}
+                          <div style={{ padding: "9px", flexGrow: 1, display: "flex", flexDirection: "column", gap: "4px" }}>
+                            <h4 style={{ fontSize: "0.82rem", fontWeight: "700", margin: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                              {p.name}
+                            </h4>
+                            {p.description && (
+                              <p style={{ color: "var(--text-secondary)", fontSize: "0.68rem", margin: 0, lineHeight: "1.25",
+                                overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" }}>
+                                {p.description}
+                              </p>
+                            )}
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "auto", paddingTop: "4px" }}>
+                              <div>
+                                <div style={{ fontSize: "0.88rem", fontWeight: "800", color: "var(--accent-color)" }}>
+                                  ${p.price?.toFixed(2)}
+                                </div>
+                                <div style={{ fontSize: "0.58rem", color: "var(--text-secondary)" }}>
+                                  Est. revenue: ${((p.price || 0) * (p.stock || 0)).toFixed(2)}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Action Buttons */}
+                          <div style={{ display: "flex", gap: "6px", padding: "8px 9px", borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                            <button
+                              className="btn-secondary"
+                              style={{ flex: 1, padding: "6px 0", fontSize: "0.68rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px" }}
+                              onClick={() => setEditProduct(p)}
+                            >
+                              ✏️ Edit
+                            </button>
+                            <button
+                              className="btn-danger"
+                              style={{ flex: 1, padding: "6px 0", fontSize: "0.68rem", display: "flex", alignItems: "center", justifyContent: "center", gap: "4px" }}
+                              onClick={() => handleDeleteProduct(p._id)}
+                            >
+                              🗑️ Delete
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>

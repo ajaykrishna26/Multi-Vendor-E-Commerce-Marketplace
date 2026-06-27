@@ -9,7 +9,7 @@ exports.getWishlist = async (req, res) => {
       return res.json({ products: [] });
     }
     // Mock user shortcut
-    if (userId && userId.startsWith('mock-')) {
+    if (userId && (userId.startsWith('mock-') || userId.startsWith('0000000000000000000000'))) {
       return res.json({ products: [] });
     }
     if (mongoose.connection.readyState !== 1) {
@@ -35,7 +35,7 @@ exports.updateWishlist = async (req, res) => {
       return res.json({ products: [] });
     }
     // Mock shortcut
-    if (userId && userId.startsWith('mock-')) {
+    if (userId && (userId.startsWith('mock-') || userId.startsWith('0000000000000000000000'))) {
       return res.json({ products: [] });
     }
     const { products } = req.body; // array of product IDs

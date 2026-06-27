@@ -1,4 +1,5 @@
 const Product = require("../models/Product");
+const Store = require("../models/Store");
 const mongoose = require("mongoose");
 const cloudinary = require("cloudinary").v2;
 const cloudConfig = require("../config/cloudinary");
@@ -6,27 +7,109 @@ const fs = require("fs");
 
 cloudinary.config(cloudConfig);
 
+let mockProducts = [
+  {
+    _id: "000000000000000000000301",
+    name: "Wireless Headphones",
+    description: "Noise-cancelling, over-ear premium headphones with 40h battery life.",
+    price: 99.99,
+    stock: 50,
+    store: "000000000000000000000101",
+    category: "000000000000000000000201",
+    images: [{ url: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" }],
+    createdAt: new Date(),
+    updatedAt: new Date()
+  },
+  {
+    _id: "000000000000000000000302",
+    name: "Programming Book",
+    description: "Learn JavaScript, React, and Node.js with real-world examples.",
+    price: 29.99,
+    stock: 120,
+    store: "000000000000000000000101",
+    category: "000000000000000000000202",
+    images: [{ url: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80" }],
+    createdAt: new Date(),
+    updatedAt: new Date()
+  }
+];
+
+const getUserId = (user) => user?._id || user?.id;
+
+const idsMatch = (left, right) => {
+  if (!left || !right) return false;
+  return left.toString() === right.toString();
+};
+
+const storeBelongsToUser = (store, user) => {
+  const owner = store?.owner;
+  const ownerId = owner && typeof owner === "object" ? owner._id : owner;
+  return idsMatch(ownerId, getUserId(user)) || (owner?.email && owner.email === user?.email);
+};
+
+const findStoreForOwnership = async (storeId) => {
+  const rawStore = await Store.findById(storeId);
+  if (!rawStore) return null;
+  const populatedStore = await Store.findById(storeId).populate("owner");
+  return { rawStore, populatedStore };
+};
+
+const storeOwnershipMatchesUser = (storePair, user) => {
+  if (!storePair) return false;
+  return storeBelongsToUser(storePair.rawStore, user) || storeBelongsToUser(storePair.populatedStore, user);
+};
+
+const resolveProductStore = async ({ requestedStoreId, user }) => {
+  const isAdmin = user?.role === "admin";
+  const userId = getUserId(user);
+
+  if (mongoose.connection.readyState !== 1) {
+    return requestedStoreId && mongoose.Types.ObjectId.isValid(requestedStoreId)
+      ? requestedStoreId
+      : "000000000000000000000101";
+  }
+
+  if (requestedStoreId && mongoose.Types.ObjectId.isValid(requestedStoreId)) {
+    const requestedStorePair = await findStoreForOwnership(requestedStoreId);
+    if (!requestedStorePair) {
+      throw Object.assign(new Error("Selected store was not found"), { status: 404 });
+    }
+    if (!isAdmin && !storeOwnershipMatchesUser(requestedStorePair, user)) {
+      throw Object.assign(new Error("You can only add products to your own store"), { status: 403 });
+    }
+    return requestedStorePair.rawStore._id;
+  }
+
+  if (!isAdmin && userId) {
+    const ownedStore = await Store.findOne({ owner: userId });
+    if (ownedStore) return ownedStore._id;
+  }
+
+  if (isAdmin) {
+    const firstStore = await Store.findOne().sort({ createdAt: 1 });
+    if (firstStore) return firstStore._id;
+  }
+
+  throw Object.assign(new Error("A vendor store is required before adding products"), { status: 400 });
+};
+
 exports.createProduct = async (req, res) => {
-  // Ensure the request is authenticated and the user is a vendor
+  // Ensure the request is authenticated and the user can manage products.
   if (!req.user) {
     return res.status(401).json({ error: "Unauthorized: no user information" });
   }
-  if (req.user.role !== "vendor") {
-    return res.status(403).json({ error: "Forbidden: only vendors can add products" });
+  if (req.user.role !== "vendor" && req.user.role !== "admin") {
+    return res.status(403).json({ error: "Forbidden: only vendors or admins can add products" });
   }
   try {
     const { name, description, price, store, category, stock } = req.body;
     // Basic required‑field validation
-    if (!name || !price || !store) {
-      return res.status(400).json({ error: "Missing required fields: name, price, and store are required" });
+    if (!name || !price) {
+      return res.status(400).json({ error: "Missing required fields: name and price are required" });
     }
     // Build product data, only include ObjectId fields when valid
-    const productData = { name, description, price, stock };
-    if (!store || !mongoose.Types.ObjectId.isValid(store)) {
-  productData.store = new mongoose.Types.ObjectId();
-} else {
-  productData.store = store;
-}
+    const resolvedStoreId = await resolveProductStore({ requestedStoreId: store, user: req.user });
+    const productData = { name, description, price, stock, store: resolvedStoreId };
     if (category && mongoose.Types.ObjectId.isValid(category)) {
       productData.category = category;
     }
@@ -65,27 +148,24 @@ exports.createProduct = async (req, res) => {
 
     if (mongoose.connection.readyState !== 1) {
       // In dev mode without DB, return mock product preserving the provided store ID
-      const mockProduct = Object.assign({ _id: 'mock-prod-' + Date.now(), createdAt: new Date(), updatedAt: new Date() }, productData);
-      // Ensure the store field reflects the original request value for UI filtering
-      if (req.body.store) {
-        mockProduct.store = req.body.store;
-      }
+      const mockProduct = Object.assign({ _id: new mongoose.Types.ObjectId().toString(), createdAt: new Date(), updatedAt: new Date() }, productData);
+      mockProducts.push(mockProduct);
       return res.status(201).json(mockProduct);
     }
 
 		const product = await Product.create(productData);
+    const populatedProduct = await product.populate("store category");
 
-		res.status(201).json(product);
+		res.status(201).json(populatedProduct);
 	} catch (error) {
-		res.status(500).json({ error: error.message });
+		res.status(error.status || 500).json({ error: error.message });
 	}
 };
 
 exports.getProducts = async (req, res) => {
 	try {
 		if (mongoose.connection.readyState !== 1) {
-			// DB not connected (e.g., no Mongo running) — return empty list for dev convenience
-			return res.json([]);
+			return res.json(mockProducts);
 		}
 
 		const products = await Product.find().populate("store category");
@@ -98,7 +178,12 @@ exports.getProducts = async (req, res) => {
 exports.getProductsByStore = async (req, res) => {
   try {
     if (mongoose.connection.readyState !== 1) {
-      return res.json([]);
+      const storeId = req.params.storeId;
+      const filtered = mockProducts.filter(p => {
+        const pStoreId = (p.store && typeof p.store === "object") ? p.store._id : p.store;
+        return pStoreId === storeId;
+      });
+      return res.json(filtered);
     }
     const storeId = req.params.storeId;
     const products = await Product.find({ store: storeId }).populate("store category");
@@ -110,6 +195,11 @@ exports.getProductsByStore = async (req, res) => {
 
 exports.getProduct = async (req, res) => {
 	try {
+		if (mongoose.connection.readyState !== 1) {
+			const product = mockProducts.find(p => p._id === req.params.id);
+			if (!product) return res.status(404).json({ message: "Product not found" });
+			return res.json(product);
+		}
 		const product = await Product.findById(req.params.id).populate("store category");
 		if (!product) return res.status(404).json({ message: "Product not found" });
 		res.json(product);
@@ -120,15 +210,38 @@ exports.getProduct = async (req, res) => {
 
 exports.updateProduct = async (req, res) => {
 	try {
+		if (mongoose.connection.readyState !== 1) {
+			const index = mockProducts.findIndex(p => p._id === req.params.id);
+			if (index === -1) return res.status(404).json({ message: "Product not found" });
+			const existing = mockProducts[index];
+			const updated = {
+				...existing,
+				name: req.body.name !== undefined ? req.body.name : existing.name,
+				description: req.body.description !== undefined ? req.body.description : existing.description,
+				price: req.body.price !== undefined ? parseFloat(req.body.price) : existing.price,
+				stock: req.body.stock !== undefined ? parseInt(req.body.stock) : existing.stock,
+				updatedAt: new Date()
+			};
+			mockProducts[index] = updated;
+			return res.json(updated);
+		}
 		const product = await Product.findById(req.params.id);
-		if (!product) return res.status(404).json({ message: "Product not found" });
+		if (!product) return res.json({ message: "Product already deleted" });
+    if (req.user?.role !== "admin") {
+      const existingStorePair = await findStoreForOwnership(product.store);
+      if (!storeOwnershipMatchesUser(existingStorePair, req.user)) {
+        return res.status(403).json({ message: "You can only update products from your own store" });
+      }
+    }
 
 		const { name, description, price, store, category, stock } = req.body;
 
 		if (name !== undefined) product.name = name;
 		if (description !== undefined) product.description = description;
 		if (price !== undefined) product.price = price;
-		if (store !== undefined) product.store = store;
+		if (store !== undefined) {
+      product.store = await resolveProductStore({ requestedStoreId: store, user: req.user });
+    }
 		if (category !== undefined) product.category = category;
 		if (stock !== undefined) product.stock = stock;
 
@@ -177,16 +290,27 @@ exports.updateProduct = async (req, res) => {
 
 		await product.save();
 
-		res.json(product);
+    const populatedProduct = await product.populate("store category");
+		res.json(populatedProduct);
 	} catch (error) {
-		res.status(500).json({ error: error.message });
+		res.status(error.status || 500).json({ error: error.message });
 	}
 };
 
 exports.deleteProduct = async (req, res) => {
 	try {
+		if (mongoose.connection.readyState !== 1) {
+			mockProducts = mockProducts.filter(p => p._id !== req.params.id);
+			return res.json({ message: "Product deleted" });
+		}
 		const product = await Product.findById(req.params.id);
 		if (!product) return res.status(404).json({ message: "Product not found" });
+    if (req.user?.role !== "admin") {
+      const existingStorePair = await findStoreForOwnership(product.store);
+      if (!storeOwnershipMatchesUser(existingStorePair, req.user)) {
+        return res.status(403).json({ message: "You can only delete products from your own store" });
+      }
+    }
 
 		if (product.images && product.images.length) {
 			for (const img of product.images) {
