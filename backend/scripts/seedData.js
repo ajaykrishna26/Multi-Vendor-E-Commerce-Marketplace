@@ -25,6 +25,7 @@ const seed = async () => {
     const hash = await bcrypt.hash('password123', 10);
     const admin = await User.create({ name: 'Admin', email: 'admin@example.com', password: hash, role: 'admin' });
     const vendor = await User.create({ name: 'Vendor', email: 'vendor@example.com', password: hash, role: 'vendor' });
+    await User.create({ name: 'New Vendor', email: 'newvendor@example.com', password: hash, role: 'vendor' });
     const customer = await User.create({ name: 'Customer', email: 'customer@example.com', password: hash, role: 'customer' });
 
     // Vendor store

@@ -47,6 +47,7 @@ async function seed() {
 
   const admin = await User.create({ name: 'Admin', email: 'admin@example.com', password: passwordHash, role: 'admin' });
   const vendor = await User.create({ name: 'Vendor', email: 'vendor@example.com', password: passwordHash, role: 'vendor' });
+  await User.create({ name: 'New Vendor', email: 'newvendor@example.com', password: passwordHash, role: 'vendor' });
   const customer = await User.create({ name: 'Customer', email: 'customer@example.com', password: passwordHash, role: 'customer' });
 
   const store = await Store.create({ name: "Vendor's Store", owner: vendor._id });

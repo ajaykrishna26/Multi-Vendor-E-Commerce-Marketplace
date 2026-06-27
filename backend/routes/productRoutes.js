@@ -8,7 +8,7 @@ const roleMiddleware = require("../middleware/roleMiddleware");
 // Protect routes that modify data – only authenticated vendors can create/update/delete
 router.post("/", authMiddleware, roleMiddleware("vendor"), upload.single("image"), productCtrl.createProduct);
 router.get("/", productCtrl.getProducts);
-router.get("/store/:storeId", productCtrl.getProductsByStore);
+router.get("/store/:storeId", authMiddleware, roleMiddleware("vendor"), productCtrl.getProductsByStore);
 router.get("/:id", productCtrl.getProduct);
 router.put("/:id", authMiddleware, roleMiddleware("vendor"), upload.single("image"), productCtrl.updateProduct);
 router.delete("/:id", authMiddleware, roleMiddleware("vendor"), productCtrl.deleteProduct);

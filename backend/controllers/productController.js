@@ -59,6 +59,20 @@ const storeOwnershipMatchesUser = (storePair, user) => {
   return storeBelongsToUser(storePair.rawStore, user) || storeBelongsToUser(storePair.populatedStore, user);
 };
 
+const assertCanAccessStore = async (storeId, user) => {
+  if (user?.role === "admin") return;
+  if (!mongoose.Types.ObjectId.isValid(storeId)) {
+    throw Object.assign(new Error("Selected store was not found"), { status: 404 });
+  }
+  const storePair = await findStoreForOwnership(storeId);
+  if (!storePair) {
+    throw Object.assign(new Error("Selected store was not found"), { status: 404 });
+  }
+  if (!storeOwnershipMatchesUser(storePair, user)) {
+    throw Object.assign(new Error("You can only view products from your own store"), { status: 403 });
+  }
+};
+
 const resolveProductStore = async ({ requestedStoreId, user }) => {
   const isAdmin = user?.role === "admin";
   const userId = getUserId(user);
@@ -177,19 +191,25 @@ exports.getProducts = async (req, res) => {
 
 exports.getProductsByStore = async (req, res) => {
   try {
+    const storeId = req.params.storeId;
+
     if (mongoose.connection.readyState !== 1) {
-      const storeId = req.params.storeId;
+      const ownsMockStore = storeId === "000000000000000000000102" || req.user?.role === "admin";
+      if (!ownsMockStore) {
+        return res.status(403).json({ message: "You can only view products from your own store" });
+      }
       const filtered = mockProducts.filter(p => {
         const pStoreId = (p.store && typeof p.store === "object") ? p.store._id : p.store;
         return pStoreId === storeId;
       });
       return res.json(filtered);
     }
-    const storeId = req.params.storeId;
+
+    await assertCanAccessStore(storeId, req.user);
     const products = await Product.find({ store: storeId }).populate("store category");
     res.json(products);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(error.status || 500).json({ error: error.message });
   }
 };
 

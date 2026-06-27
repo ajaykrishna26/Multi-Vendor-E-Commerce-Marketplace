@@ -3,10 +3,8 @@ const jwt = require("jsonwebtoken");
 module.exports = (req, res, next) => {
   const authHeader = req.headers.authorization;
 
-  // If no auth header, use mock dev user
   if (!authHeader) {
-    req.user = { id: "000000000000000000000002", role: "vendor" };
-    return next();
+    return res.status(401).json({ message: "Authorization token required" });
   }
 
   // Extract token from header (expects 'Bearer <token>')

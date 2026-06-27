@@ -47,11 +47,8 @@ exports.login = async (req, res) => {
     const user = await User.findOne({ email });
 
     if (!user) {
-    // Mock vendor login for development when DB is empty
-    const mockUser = { _id: "000000000000000000000002", email: email || "vendor@example.com", role: "vendor" };
-    const mockToken = "mock-token";
-    return res.json({ token: mockToken, user: mockUser });
-  }
+      return res.status(400).json({ message: "Invalid email or password" });
+    }
 
     const match = await bcrypt.compare(password, user.password);
 

@@ -37,6 +37,10 @@ exports.createStore = async (req, res) => {
     }
     // Fallback when DB connection is not ready or owner is mock
     if (!mongoose.Types.ObjectId.isValid(owner) || mongoose.connection.readyState !== 1) {
+      const existingStore = mockStores.find(s => ownerMatchesUser(s.owner, req.user));
+      if (existingStore) {
+        return res.status(409).json({ error: "This vendor already has a registered store" });
+      }
       const mockStore = {
         _id: new mongoose.Types.ObjectId().toString(),
         name,
@@ -48,6 +52,12 @@ exports.createStore = async (req, res) => {
       mockStores.push(mockStore);
       return res.status(201).json(mockStore);
     }
+
+    const existingStore = await Store.findOne({ owner });
+    if (existingStore) {
+      return res.status(409).json({ error: "This vendor already has a registered store" });
+    }
+
     // Normal creation path
     const store = await Store.create({ name, owner });
     res.status(201).json(store);
@@ -82,21 +92,11 @@ exports.getMyStore = async (req, res) => {
       return res.json(store);
     }
 
-    let store = null;
     const userId = getUserId(req.user);
-    if (userId && mongoose.Types.ObjectId.isValid(userId)) {
-      store = await Store.findOne({ owner: userId }).populate("owner");
+    if (!userId || !mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(404).json({ message: "Store not found" });
     }
-    if (!store && req.user.email) {
-      store = await Store.findOne().populate("owner").then(foundStore => {
-        if (foundStore && ownerMatchesUser(foundStore.owner, req.user)) return foundStore;
-        return null;
-      });
-      if (!store) {
-        const stores = await Store.find().populate("owner");
-        store = stores.find(s => ownerMatchesUser(s.owner, req.user));
-      }
-    }
+    const store = await Store.findOne({ owner: userId }).populate("owner");
 
     if (!store) {
       return res.status(404).json({ message: "Store not found" });
