@@ -1,0 +1,17 @@
+
+> multi-vendor-marketplace@1.0.0 start
+> npm --prefix backend start
+
+
+> backend@1.0.0 start
+> node server.js
+
+◇ injected env (3) from .env // tip: ◈ encrypted .env [www.dotenvx.com]
+Started in-memory MongoDB
+MongoDB Connected (in-memory)
+◇ injected env (0) from .env // tip: ⌘ override existing { override: true }
+Using existing Mongo connection for seeding
+Cleared existing data
+Seeding complete
+In-memory DB seeded
+Server Running on 5000
