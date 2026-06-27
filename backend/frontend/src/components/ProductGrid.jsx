@@ -1,7 +1,7 @@
 import React from "react";
 import ProductCard from "./ProductCard";
 
-export default function ProductGrid({ products = [] }) {
+export default function ProductGrid({ products = [], compact = false }) {
   if (products.length === 0) {
     return (
       <div style={{ textAlign: "center", padding: "60px 20px", color: "var(--text-secondary)" }}>
@@ -13,9 +13,9 @@ export default function ProductGrid({ products = [] }) {
   }
 
   return (
-    <div className="products-grid">
+    <div className={`products-grid ${compact ? "products-grid-compact" : ""}`}>
       {products.map((product) => (
-        <ProductCard key={product._id} product={product} />
+        <ProductCard key={product._id} product={product} compact={compact} />
       ))}
     </div>
   );

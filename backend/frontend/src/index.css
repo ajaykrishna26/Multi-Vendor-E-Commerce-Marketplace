@@ -286,6 +286,128 @@ button, input, select, textarea {
   background: #dc2626;
 }
 
+/* Colorful Marketplace Hero */
+.market-hero {
+  max-width: 760px;
+  width: calc(100% - 40px);
+  margin: 18px auto 14px;
+  padding: 16px 22px;
+  text-align: center;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background:
+    linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(236, 72, 153, 0.20)),
+    linear-gradient(45deg, rgba(34, 197, 94, 0.18), rgba(250, 204, 21, 0.16)),
+    var(--glass-bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.market-hero-copy {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.market-hero-copy h1 {
+  font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+  line-height: 1.05;
+  font-weight: 800;
+  margin: 7px 0 7px;
+}
+
+.market-hero-copy p {
+  max-width: 520px;
+  margin: 0 auto;
+  color: #dbeafe;
+  font-size: 0.88rem;
+}
+
+.market-pill {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #07111f;
+  background: #facc15;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.market-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.market-cta,
+.market-secondary {
+  width: auto;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.market-cta {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+}
+
+.market-secondary {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.market-categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.market-categories span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .market-hero {
+    padding: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .market-hero {
+    width: calc(100% - 24px);
+    margin-top: 18px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .market-hero-copy h1 {
+    font-size: 2.25rem;
+  }
+
+  .market-hero-copy p {
+    font-size: 0.98rem;
+  }
+
+  .market-actions {
+    flex-direction: column;
+  }
+
+  .market-cta,
+  .market-secondary {
+    width: 100%;
+  }
+
+}
+
 /* Products Grid Layout */
 .products-section-header {
   display: flex;
@@ -298,6 +420,11 @@ button, input, select, textarea {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 30px;
+}
+
+.products-grid-compact {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
 }
 
 /* Premium Product Card */
@@ -429,6 +556,74 @@ button, input, select, textarea {
 .stock-out {
   background: rgba(239, 68, 68, 0.15);
   color: var(--danger-color);
+}
+
+.product-card-compact:hover {
+  transform: translateY(-4px);
+}
+
+.product-card-compact .product-img-wrapper {
+  padding-bottom: 58%;
+}
+
+.product-card-compact .wishlist-btn {
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  font-size: 0.85rem;
+}
+
+.product-card-compact .product-info {
+  padding: 14px;
+}
+
+.product-card-compact .product-cat {
+  font-size: 0.68rem;
+  margin-bottom: 5px;
+}
+
+.product-card-compact .product-title {
+  font-size: 0.98rem;
+  margin-bottom: 5px;
+}
+
+.product-card-compact .product-desc {
+  font-size: 0.78rem;
+  height: 34px;
+  margin-bottom: 10px;
+}
+
+.product-card-compact .product-meta {
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.product-card-compact .product-price {
+  font-size: 1.05rem;
+}
+
+.product-card-compact .product-stock {
+  font-size: 0.68rem;
+  padding: 2px 6px;
+}
+
+.product-card-compact .btn-primary,
+.product-card-compact .btn-secondary {
+  padding: 5px 8px !important;
+  font-size: 0.72rem !important;
+  border-radius: 5px !important;
+}
+
+@media (max-width: 560px) {
+  .products-grid-compact {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .product-card-compact .product-meta {
+    flex-direction: column;
+  }
 }
 
 /* Product Detail Page */

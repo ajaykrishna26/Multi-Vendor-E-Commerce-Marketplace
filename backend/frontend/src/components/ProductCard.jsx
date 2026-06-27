@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { WishlistContext } from "../context/WishlistContext";
 import { CartContext } from "../context/CartContext";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, compact = false }) {
   const { wishlist, toggleWishlist } = useContext(WishlistContext);
   const { addToCart } = useContext(CartContext);
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <Link to={`/product/${product._id}`} className="product-card glass-panel">
+    <Link to={`/product/${product._id}`} className={`product-card glass-panel ${compact ? "product-card-compact" : ""}`}>
       <div className="product-img-wrapper">
         <img
           src={mainImage || placeholderImg}

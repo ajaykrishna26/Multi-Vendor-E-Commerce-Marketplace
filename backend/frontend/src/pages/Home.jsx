@@ -48,31 +48,31 @@ export default function Home() {
     <div className="app-container">
       <Navbar onSearch={handleSearch} />
       
-      {/* Premium Hero Banner */}
-      <div 
-        className="glass-panel"
-        style={{
-          margin: "40px auto 20px auto",
-          maxWidth: "1240px",
-          width: "calc(100% - 40px)",
-          padding: "60px 40px",
-          textAlign: "center",
-          background: "linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(168, 85, 247, 0.15))",
-          border: "1px solid rgba(255, 255, 255, 0.05)"
-        }}
-      >
-        <h1 style={{ fontSize: "3rem", fontWeight: "800", marginBottom: "16px", letterSpacing: "-0.02em" }}>
-          Discover the Future of Shopping
-        </h1>
-        <p style={{ color: "var(--text-secondary)", fontSize: "1.2rem", maxWidth: "600px", margin: "0 auto 30px auto" }}>
-          A premium multi-vendor marketplace with high quality products, instant ordering, and seamless tracking.
-        </p>
-          <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
-            <button className="btn-primary" style={{ width: "auto", padding: "12px 30px" }} onClick={() => document.getElementById("products-title")?.scrollIntoView({ behavior: "smooth" })}>
+      {/* Colorful Marketplace Hero */}
+      <section className="market-hero">
+        <div className="market-hero-copy">
+          <span className="market-pill">Live multi-vendor market</span>
+          <h1>Discover the Future of Shopping</h1>
+          <p>
+            Explore bright storefronts, quick deals, fresh collections, and everyday essentials from trusted local vendors.
+          </p>
+          <div className="market-actions">
+            <button className="btn-primary market-cta" onClick={() => document.getElementById("products-title")?.scrollIntoView({ behavior: "smooth" })}>
               Browse Products
             </button>
+            <button className="btn-secondary market-secondary" onClick={() => navigate(user?.role === "vendor" ? "/dashboard/vendor" : "/register")}>
+              Start Selling
+            </button>
           </div>
-      </div>
+          <div className="market-categories" aria-label="Popular marketplace categories">
+            <span>Fashion</span>
+            <span>Electronics</span>
+            <span>Beauty</span>
+            <span>Home</span>
+          </div>
+        </div>
+
+      </section>
 
         {/* Marketing Sections - Hidden if logged in */}
         {!user && (
@@ -140,7 +140,7 @@ export default function Home() {
             <div style={{ fontSize: "1.2rem", color: "var(--text-secondary)" }}>Loading premium products...</div>
           </div>
         ) : (
-          <ProductGrid products={filteredProducts} />
+          <ProductGrid products={filteredProducts} compact />
         )}
       </main>
       
