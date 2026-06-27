@@ -54,9 +54,11 @@ async function seed() {
 
   const cat1 = await Category.create({ name: 'Electronics' });
   const cat2 = await Category.create({ name: 'Books' });
+  const cat3 = await Category.create({ name: 'Fashion' });
 
   const p1 = await Product.create({ name: 'Wireless Headphones', description: 'Noise-cancelling', price: 99.99, store: store._id, category: cat1._id, stock: 50 });
   const p2 = await Product.create({ name: 'Programming Book', description: 'Learn JS', price: 29.99, store: store._id, category: cat2._id, stock: 120 });
+  await Product.create({ name: 'Denim Jacket', description: 'Classic blue denim jacket', price: 59.99, store: store._id, category: cat3._id, stock: 35 });
 
   await Cart.create({ user: customer._id, items: [{ product: p2._id, quantity: 1 }] });
 

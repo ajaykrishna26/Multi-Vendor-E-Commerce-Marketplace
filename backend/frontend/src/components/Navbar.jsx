@@ -23,7 +23,7 @@ export default function Navbar({ onSearch }) {
 
   return (
     <nav className="navbar">
-      <Link to="/" className="nav-brand" style={{ textTransform: "uppercase", color: "white", fontWeight: "bold" }}>🏪 MARKETPLACE</Link>
+      <Link to="/" className="nav-brand" style={{ textTransform: "uppercase", color: "white", fontWeight: "bold" }}>SHOPSPHERE</Link>
       <div className="nav-search">
         <input type="text" placeholder="Search products..." onChange={handleSearchChange} />
       </div>
@@ -53,5 +53,4 @@ export default function Navbar({ onSearch }) {
     </nav>
   );
 }
-
 

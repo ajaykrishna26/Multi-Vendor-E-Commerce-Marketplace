@@ -5,6 +5,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 const User = require('../models/User');
 const Store = require('../models/Store');
+const Category = require('../models/Category');
 const Product = require('../models/Product');
 const Order = require('../models/Order');
 
@@ -17,6 +18,7 @@ const seed = async () => {
     await Promise.all([
       User.deleteMany({}),
       Store.deleteMany({}),
+      Category.deleteMany({}),
       Product.deleteMany({}),
       Order.deleteMany({}),
     ]);
@@ -31,10 +33,15 @@ const seed = async () => {
     // Vendor store
     const store = await Store.create({ name: "Vendor's Store", owner: vendor._id, description: 'Demo store for vendor' });
 
+    const electronics = await Category.create({ name: 'Electronics' });
+    const books = await Category.create({ name: 'Books' });
+    const fashion = await Category.create({ name: 'Fashion' });
+
     // Sample products linked to the store
     const products = await Product.insertMany([
-      { name: 'Sample Product 1', description: 'First demo product', price: 19.99, stock: 50, store: store._id, category: 'General' },
-      { name: 'Sample Product 2', description: 'Second demo product', price: 29.99, stock: 30, store: store._id, category: 'General' },
+      { name: 'Sample Product 1', description: 'First demo product', price: 19.99, stock: 50, store: store._id, category: electronics._id },
+      { name: 'Sample Product 2', description: 'Second demo product', price: 29.99, stock: 30, store: store._id, category: books._id },
+      { name: 'Denim Jacket', description: 'Fashion demo product', price: 59.99, stock: 35, store: store._id, category: fashion._id },
     ]);
 
     // Create an order for the customer

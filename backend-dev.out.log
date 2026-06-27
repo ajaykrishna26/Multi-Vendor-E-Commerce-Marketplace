@@ -181,3 +181,22 @@ Cleared existing data
 Seeding complete
 In-memory DB seeded
 Server Running on 5000
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node server.js`[39m
+◇ injected env (3) from .env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node server.js`[39m
+◇ injected env (3) from .env // tip: ⌘ multiple files { path: ['.env.local', '.env'] }
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node server.js`[39m
+◇ injected env (3) from .env // tip: ⌘ enable debugging { debug: true }
+Started in-memory MongoDB
+MongoDB Connected (in-memory)
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+Using existing Mongo connection for seeding
+Cleared existing data
+Seeding complete
+In-memory DB seeded
+Server Running on 5000

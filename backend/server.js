@@ -45,7 +45,18 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/categories", categoryRoutes);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
-app.get("/", (req, res) => res.send("API Running"));
+
+const frontendDist = path.join(__dirname, "frontend", "dist");
+const frontendIndex = path.join(frontendDist, "index.html");
+
+if (fs.existsSync(frontendIndex)) {
+  app.use(express.static(frontendDist));
+  app.get(/^(?!\/api\/|\/uploads\/|\/health$).*/, (req, res) => {
+    res.sendFile(frontendIndex);
+  });
+} else {
+  app.get("/", (req, res) => res.send("API Running. Build the frontend to serve the website from this link."));
+}
 
 const PORT = process.env.PORT || 5000;
 

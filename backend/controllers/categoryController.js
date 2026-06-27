@@ -9,7 +9,8 @@ exports.getAllCategories = async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       return res.json([
         { _id: "000000000000000000000201", name: "Electronics" },
-        { _id: "000000000000000000000202", name: "Books" }
+        { _id: "000000000000000000000202", name: "Books" },
+        { _id: "000000000000000000000203", name: "Fashion" }
       ]);
     }
     const categories = await Category.find({});

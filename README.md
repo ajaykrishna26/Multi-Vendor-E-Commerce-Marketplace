@@ -1,8 +1,8 @@
-ShopSphere — Multi-Vendor E-Commerce Marketplace
+SHOPSPHERE — Multi-Vendor E-Commerce Marketplace
 
-ShopSphere is a full-stack Multi-Vendor E-Commerce Marketplace that enables multiple vendors to create and manage their own online stores while providing customers with a seamless shopping experience. The platform supports secure authentication, product management, order processing, payment integration, and analytics dashboards for vendors and administrators.
+SHOPSPHERE is a full-stack Multi-Vendor E-Commerce Marketplace that enables multiple vendors to create and manage their own online stores while providing customers with a seamless shopping experience. The platform supports secure authentication, product management, order processing, payment integration, and analytics dashboards for vendors and administrators.
 
-By combining modern web technologies, scalable backend architecture, and secure payment processing, ShopSphere delivers a complete marketplace solution that simulates real-world e-commerce platforms
+By combining modern web technologies, scalable backend architecture, and secure payment processing, SHOPSPHERE delivers a complete marketplace solution that simulates real-world e-commerce platforms
 
 🚀 Project Overview
 The platform allows vendors to register, create stores, upload products, manage inventory, and track sales performance. Customers can browse products from multiple vendors, add items to their cart, place orders, make secure payments, and track order status.
